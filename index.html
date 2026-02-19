@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>English Final Exam Prep</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+JP:wght@300;400;500;700&family=Inter:wght@300;400;600;700&display=swap');
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #00f0ff;
+      --secondary: #7b2fff;
+      --accent: #ff2d95;
+      --bg-dark: #0a0a1a;
+      --bg-card: rgba(15, 15, 40, 0.85);
+      --glass: rgba(255, 255, 255, 0.04);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --success: #00ff88;
+      --error: #ff4466;
+      --text: #e0e0f0;
+      --text-dim: #8888aa;
+    }
+
+    html {
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Noto Sans JP', 'Inter', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text);
+      min-height: 100dvh;
+      overflow-x: hidden;
+      overscroll-behavior-y: none;
+      position: relative;
+    }
+
+    /* Animated background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(123, 47, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(0, 240, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 80%, rgba(255, 45, 149, 0.08) 0%, transparent 50%);
+      z-index: 0;
+      animation: bgPulse 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes bgPulse {
+      0% {
+        opacity: 0.7;
+      }
+
+      100% {
+        opacity: 1;
+      }
+    }
+
+    /* Grid overlay */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px;
+      height: 100dvh;
+      overflow-y: auto;
+      overscroll-behavior-y: none;
+    }
+
+    /* ===== START SCREEN ===== */
+    #startScreen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      text-align: center;
+      gap: 20px;
+    }
+
+    .logo-wrapper {
+      margin-bottom: 10px;
+    }
+
+    .logo-icon {
+      width: 90px;
+      height: 90px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, var(--secondary), var(--primary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      margin: 0 auto 20px;
+      box-shadow: 0 0 40px rgba(0, 240, 255, 0.3), 0 0 80px rgba(123, 47, 255, 0.2);
+      animation: iconFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes iconFloat {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    .main-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--primary), #fff, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 2px;
+      line-height: 1.4;
+    }
+
+    .sub-title {
+      font-size: 0.95rem;
+      color: var(--text-dim);
+      font-weight: 300;
+      margin-top: 4px;
+      letter-spacing: 1px;
+    }
+
+    .mode-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+      max-width: 400px;
+      margin-top: 30px;
+    }
+
+    .mode-btn {
+      position: relative;
+      padding: 22px 30px;
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      overflow: hidden;
+      text-align: left;
+    }
+
+    .mode-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      padding: 1px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .mode-btn:hover::before,
+    .mode-btn:active::before {
+      opacity: 1;
+    }
+
+    .mode-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(0, 240, 255, 0.15);
+    }
+
+    .mode-btn-icon {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .mode-btn-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .mode-btn-desc {
+      font-size: 0.82rem;
+      color: var(--text-dim);
+      font-weight: 300;
+    }
+
+    /* ===== QUIZ SCREEN ===== */
+    #quizScreen {
+      display: none;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      padding: 12px 0;
+    }
+
+    .back-btn {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.3s;
+      backdrop-filter: blur(10px);
+    }
+
+    .back-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .mode-label {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.8rem;
+      color: var(--primary);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* Question card */
+    .question-card {
+      background: var(--bg-card);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      backdrop-filter: blur(20px);
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .question-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+    }
+
+    .question-jp {
+      font-size: 1.05rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+      line-height: 1.7;
+      color: #fff;
+    }
+
+    .question-hint {
+      font-size: 0.82rem;
+      color: var(--text-dim);
+      margin-bottom: 0;
+      line-height: 1.6;
+      padding: 8px 12px;
+      background: rgba(123, 47, 255, 0.08);
+      border-radius: 8px;
+      border-left: 3px solid var(--secondary);
+    }
+
+    .question-note {
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin-top: 8px;
+      font-style: italic;
+    }
+
+    /* ===== REARRANGE MODE ===== */
+    .answer-slots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 54px;
+      padding: 16px;
+      background: rgba(0, 240, 255, 0.03);
+      border: 2px dashed rgba(0, 240, 255, 0.15);
+      border-radius: 14px;
+      margin-bottom: 16px;
+      align-items: center;
+      transition: border-color 0.3s;
+    }
+
+    .answer-slots.drag-over {
+      border-color: var(--primary);
+      background: rgba(0, 240, 255, 0.06);
+    }
+
+    .answer-slots .placeholder-text {
+      color: var(--text-dim);
+      font-size: 0.82rem;
+      font-style: italic;
+      width: 100%;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .word-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 50px;
+      padding: 8px 0;
+      justify-content: center;
+    }
+
+    .word-chip {
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .word-chip.in-pool {
+      background: linear-gradient(135deg, rgba(123, 47, 255, 0.2), rgba(0, 240, 255, 0.1));
+      border: 1px solid rgba(123, 47, 255, 0.3);
+      color: #fff;
+    }
+
+    .word-chip.in-pool:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(123, 47, 255, 0.3);
+      border-color: var(--primary);
+    }
+
+    .word-chip.in-pool:active {
+      transform: scale(0.95);
+    }
+
+    .word-chip.in-slot {
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.2), rgba(0, 255, 136, 0.1));
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      color: #fff;
+    }
+
+    .word-chip.in-slot:hover {
+      border-color: var(--accent);
+      box-shadow: 0 4px 16px rgba(255, 45, 149, 0.2);
+    }
+
+    .word-chip.dragging {
+      opacity: 0.5;
+      transform: scale(0.95);
+    }
+
+    .period-display {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-dim);
+      padding: 10px 4px;
+      pointer-events: none;
+    }
+
+    /* Drop indicator */
+    .drop-indicator {
+      width: 3px;
+      height: 36px;
+      background: var(--primary);
+      border-radius: 2px;
+      flex-shrink: 0;
+      animation: blink 0.8s ease-in-out infinite;
+      display: none;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.3;
+      }
+    }
+
+    /* ===== BLANK MODE ===== */
+    .blank-sentence {
+      font-size: 1.05rem;
+      line-height: 2;
+      color: #fff;
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      letter-spacing: 0.3px;
+    }
+
+    .blank-slot {
+      display: inline-block;
+      min-width: 80px;
+      border-bottom: 2px solid var(--primary);
+      margin: 0 4px;
+      text-align: center;
+      padding: 2px 8px;
+      color: transparent;
+      font-weight: 600;
+      transition: all 0.4s;
+      position: relative;
+    }
+
+    .blank-slot.revealed {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      text-shadow: 0 0 10px rgba(255, 45, 149, 0.3);
+      font-weight: bold;
+    }
+
+    .highlight-blank {
+      text-decoration: underline;
+      text-decoration-color: var(--accent);
+      text-underline-offset: 3px;
+      font-weight: bold;
+      color: var(--accent);
+    }
+
+    /* ===== BUTTONS ===== */
+    .action-btn {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: 'Noto Sans JP', sans-serif;
+      position: relative;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .btn-check {
+      background: linear-gradient(135deg, var(--secondary), var(--primary));
+      color: #fff;
+      box-shadow: 0 4px 24px rgba(0, 240, 255, 0.2);
+    }
+
+    .btn-check:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 32px rgba(0, 240, 255, 0.3);
+    }
+
+    .btn-check:active {
+      transform: scale(0.98);
+    }
+
+    .btn-next {
+      background: linear-gradient(135deg, var(--accent), var(--secondary));
+      color: #fff;
+      box-shadow: 0 4px 24px rgba(255, 45, 149, 0.2);
+    }
+
+    .btn-next:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 32px rgba(255, 45, 149, 0.3);
+    }
+
+    /* ===== RESULT OVERLAY ===== */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 5, 20, 0.85);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      animation: fadeIn 0.3s;
+    }
+
+    .overlay.show {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .overlay-card {
+      background: var(--bg-card);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 36px 28px;
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+      animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .overlay-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+    }
+
+    .overlay-card.correct::before {
+      background: linear-gradient(90deg, var(--success), var(--primary));
+    }
+
+    .overlay-card.incorrect::before {
+      background: linear-gradient(90deg, var(--error), var(--accent));
+    }
+
+    .overlay-card.blank-result::before {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .result-icon {
+      font-size: 64px;
+      margin-bottom: 12px;
+    }
+
+    .result-label {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 900;
+      margin-bottom: 16px;
+    }
+
+    .result-label.correct {
+      color: var(--success);
+    }
+
+    .result-label.incorrect {
+      color: var(--error);
+    }
+
+    .result-label.info {
+      color: var(--primary);
+    }
+
+    .correct-answer-box {
+      background: rgba(0, 240, 255, 0.05);
+      border: 1px solid rgba(0, 240, 255, 0.15);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 16px 0;
+      text-align: left;
+    }
+
+    .correct-answer-label {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .correct-answer-text {
+      font-size: 1rem;
+      color: var(--primary);
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      line-height: 1.6;
+    }
+
+    .overlay-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      font-family: 'Noto Sans JP', sans-serif;
+      transition: all 0.3s;
+    }
+
+    .overlay-btn.next {
+      background: linear-gradient(135deg, var(--secondary), var(--primary));
+      color: #fff;
+    }
+
+    .overlay-btn.next:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 20px rgba(0, 240, 255, 0.3);
+    }
+
+    /* Particle effects */
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: var(--primary);
+      border-radius: 50%;
+      opacity: 0;
+      animation: particleFloat linear infinite;
+    }
+
+    @keyframes particleFloat {
+      0% {
+        opacity: 0;
+        transform: translateY(100vh) scale(0);
+      }
+
+      10% {
+        opacity: 0.6;
+      }
+
+      90% {
+        opacity: 0.6;
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateY(-10vh) scale(1);
+      }
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--secondary);
+      border-radius: 4px;
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .main-title {
+        font-size: 1.3rem;
+      }
+
+      .question-card {
+        padding: 20px 16px;
+      }
+
+      .word-chip {
+        padding: 8px 14px;
+        font-size: 0.85rem;
+      }
+
+      .answer-slots {
+        padding: 12px;
+      }
+    }
+
+    /* Finished screen */
+    .finish-screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 60vh;
+      text-align: center;
+      gap: 20px;
+    }
+
+    .finish-screen.show {
+      display: flex;
+    }
+
+    .finish-icon {
+      font-size: 72px;
+      margin-bottom: 8px;
+    }
+
+    .finish-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--success), var(--primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .finish-subtitle {
+      color: var(--text-dim);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="particles" id="particles"></div>
+
+  <div class="container">
+    <!-- START SCREEN -->
+    <div id="startScreen">
+      <div class="logo-wrapper">
+        <div class="logo-icon">📝</div>
+        <h1 class="main-title">ENGLISH FINAL EXAM<br>PREP SYSTEM</h1>
+        <p class="sub-title">中2 ・ 学年末テスト対策</p>
+      </div>
+      <div class="mode-buttons">
+        <button class="mode-btn" onclick="startMode('rearrange')">
+          <div class="mode-btn-icon">🔀</div>
+          <div class="mode-btn-title">REARRANGE</div>
+          <div class="mode-btn-desc">並び替え問題 — 単語を正しい順序に並べよう</div>
+        </button>
+        <button class="mode-btn" onclick="startMode('blank')">
+          <div class="mode-btn-icon">✏️</div>
+          <div class="mode-btn-title">FILL IN</div>
+          <div class="mode-btn-desc">空欄確認問題 — 正しい語句を確認しよう</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- QUIZ SCREEN -->
+    <div id="quizScreen">
+      <div class="top-bar">
+        <button class="back-btn" onclick="goHome()">← ホーム</button>
+        <div class="mode-label" id="modeLabel"></div>
+      </div>
+      <div id="questionArea"></div>
+      <div id="actionArea"></div>
+    </div>
+  </div>
+
+  <!-- RESULT OVERLAY -->
+  <div class="overlay" id="resultOverlay">
+    <div class="overlay-card" id="overlayCard">
+      <div class="result-icon" id="resultIcon"></div>
+      <div class="result-label" id="resultLabel"></div>
+      <div class="correct-answer-box" id="correctAnswerBox">
+        <div class="correct-answer-label">正解</div>
+        <div class="correct-answer-text" id="correctAnswerText"></div>
+      </div>
+      <button class="overlay-btn next" id="overlayNextBtn" onclick="nextQuestion()">次の問題へ →</button>
+    </div>
+  </div>
+
+  <script>
+    // ===== DATA =====
+    const rearrangeData = [
+      {
+        jp: "この動画は1万人以上に「いいね！」されています。",
+        words: ["is", "over 10,000 people", "liked", "by", "this video"],
+        answer: "This video is liked by over 10,000 people.",
+        note: ""
+      },
+      {
+        jp: "この映画は日本語で字幕をつけられています。",
+        words: ["is", "in Japanese", "this movie", "subtitled"],
+        answer: "This movie is subtitled in Japanese.",
+        note: ""
+      },
+      {
+        jp: "メッセージは既読の印がつけられていません。",
+        words: ["marked", "the messages", "as read", "aren't"],
+        answer: "The messages aren't marked as read.",
+        note: "mark as read で「既読として印をつける」"
+      },
+      {
+        jp: "ビーチは本日閉鎖されています。",
+        hint: "ビーチ：the beach",
+        words: ["the beach", "is", "closed", "today"],
+        answer: "The beach is closed today.",
+        note: ""
+      },
+      {
+        jp: "よく蚊に刺されるんです。",
+        hint: "噛む：bite、蚊：mosquitoes",
+        words: ["I'm", "often", "bitten", "by", "mosquitoes"],
+        answer: "I'm often bitten by mosquitoes.",
+        note: ""
+      },
+      {
+        jp: "この写真はロンドンで撮ったのじゃ。",
+        hint: "写真：photo / ロンドン：London",
+        words: ["this photo", "was", "taken", "in", "London"],
+        answer: "This photo was taken in London.",
+        note: ""
+      },
+      {
+        jp: "この映画、日本語の字幕ついてない。",
+        hint: "字幕をつける：subtitle",
+        words: ["this movie", "isn't", "subtitled", "in", "Japanese"],
+        answer: "This movie isn't subtitled in Japanese.",
+        note: ""
+      },
+      {
+        jp: "既読がついてないんだ。",
+        hint: "印をつける：mark / 読まれたものとして：as read",
+        words: ["they", "aren't", "marked", "as read"],
+        answer: "They aren't marked as read.",
+        note: ""
+      },
+      {
+        jp: "この席は埋まってますか？",
+        words: ["is", "this seat", "taken"],
+        answer: "Is this seat taken?",
+        note: ""
+      },
+      {
+        jp: "それどこで売ってるの？",
+        hint: "それ：that / 売っている：sell",
+        words: ["where", "is", "that", "sold"],
+        answer: "Where is that sold?",
+        note: ""
+      },
+      {
+        jp: "何が盗まれたんですか？",
+        hint: "盗む：steal",
+        words: ["what", "was", "stolen"],
+        answer: "What was stolen?",
+        note: ""
+      },
+      {
+        jp: "今夜はスーパームーンが見られます。",
+        hint: "スーパームーン：the supermoon",
+        words: ["the supermoon", "can", "be", "seen", "tonight"],
+        answer: "The supermoon can be seen tonight.",
+        note: ""
+      },
+      {
+        jp: "古い規則は更新すべきですよ。",
+        hint: "古い規則：The old rules / 更新する：update",
+        words: ["the old rules", "should", "be", "updated"],
+        answer: "The old rules should be updated.",
+        note: ""
+      },
+      {
+        jp: "すぐに直りますか？",
+        hint: "それ：it / 修理する：fix / すぐに：soon",
+        words: ["will", "it", "be", "fixed", "soon"],
+        answer: "Will it be fixed soon?",
+        note: ""
+      },
+      {
+        jp: "よく蚊に刺されるんです。",
+        hint: "噛む：bite, 蚊：mosquitoes",
+        words: ["I'm", "often", "bitten", "by", "mosquitoes"],
+        answer: "I'm often bitten by mosquitoes.",
+        note: ""
+      },
+      {
+        jp: "この席は埋まってますか？",
+        hint: "この席：this seat / とる：take",
+        words: ["is", "this seat", "taken"],
+        answer: "Is this seat taken?",
+        note: ""
+      },
+      {
+        jp: "何が盗まれたんですか？",
+        hint: "盗む：steal",
+        words: ["what", "was", "stolen"],
+        answer: "What was stolen?",
+        note: ""
+      }
+    ];
+
+    const blankData = [
+      {
+        jp: "このビーチは夜間は閉鎖されています。",
+        parts: ["This beach ", "(is)", " ", "(closed)", " for the night."],
+      },
+      {
+        jp: "私はよく虫に刺されます。",
+        parts: ["I ", "(am)", " often ", "(bitten)", " by bugs."],
+      },
+      {
+        jp: "ぼくは今日タイ人とまちがえられました。",
+        parts: ["I ", "(was)", " ", "(mistaken)", " for a Thai person today."],
+      },
+      {
+        jp: "これらの写真はロンドンで撮られました。",
+        parts: ["These photos ", "(were)", " ", "(taken)", " in London."],
+      },
+      {
+        jp: "直吉さんはたくさんの人々に知られています。",
+        parts: ["Naokichi is known ", "(to)", " a lot of people."],
+      },
+      {
+        jp: "私はカメ好きで知られています。",
+        parts: ["I am known ", "(for)", " my love of turtles."],
+      },
+      {
+        jp: "このパスタはバナナ粉から作られています。",
+        parts: ["This pasta is made ", "(from)", " banana flour."],
+      },
+      {
+        jp: "この棚は木でできています。",
+        parts: ["This shelf is made ", "(of)", " wood."],
+      },
+      {
+        jp: "この本は楽しいイラストでいっぱいです。",
+        parts: ["This book is filled ", "(with)", " fun illustrations."],
+      },
+      {
+        jp: "くつが泥だらけです。",
+        parts: ["My shoes are covered ", "(with)", " mud."],
+      },
+      {
+        jp: "私は犬に追いかけられています。",
+        parts: ["I'm being chased ", "(by)", " a dog."],
+      },
+      {
+        jp: "Is the tablet charged up?",
+        parts: ["Yes, ", "(it's)", " charged to 100% now."],
+        isDialog: true,
+      },
+      {
+        jp: "Are these seats taken?",
+        parts: ["No, ", "(they)", " ", "(aren't)", ". Go ahead."],
+        isDialog: true,
+      },
+      {
+        jp: "Where was the concert held?",
+        parts: ["", "(It)", " ", "(was)", " held at Nippon Budokan."],
+        isDialog: true,
+      },
+      {
+        jp: "今夜は流れ星が見られます。",
+        parts: ["The shooting stars ", "(can be seen)", " tonight."],
+      },
+      {
+        jp: "私のメガネはすぐに修理されるでしょう。",
+        parts: ["My glasses ", "(will be fixed)", " soon."],
+      },
+      {
+        jp: "このミッションは0時までに完了されなければなりません。",
+        parts: ["This mission ", "(must be completed)", " by midnight."],
+      },
+      {
+        jp: "給食のメニューはそろそろ更新されるべきです。",
+        parts: ["The school lunch menu ", "(should be updated)", " soon."],
+      },
+      {
+        jp: "ぼくのお便りがラジオで読まれるかもしれない。",
+        parts: ["My email ", "(may be read)", " on the radio."],
+      },
+      {
+        jp: "Is Japanese anime watched in many countries?",
+        parts: ["Yes, it ", "(is)", "."],
+        isDialog: true,
+      },
+      {
+        jp: "Is the World Expo held every four years?",
+        parts: ["No, ", "(it)", " ", "(is)", " held every five years."],
+        isDialog: true,
+      },
+      {
+        jp: "Was instant ramen invented by a Japanese person?",
+        parts: ["Yes, ", "(it)", " ", "(was)", "."],
+        isDialog: true,
+      },
+      {
+        jp: "Can pork be eaten raw?",
+        parts: ["No, ", "(it)", " ", "(can't)", "."],
+        isDialog: true,
+      },
+      {
+        jp: "When were potato chips invented?",
+        parts: ["", "(They)", " ", "(were)", " invented ", "(in)", " 1853."],
+        isDialog: true,
+      },
+      {
+        jp: "What was discovered in China in 2020?",
+        parts: ["COVID-19 ", "(was)", " discovered."],
+        isDialog: true,
+      },
+      {
+        jp: "この棚は木でできています。",
+        parts: ["This shelf is made ", "(of)", " wood."],
+      },
+      {
+        jp: "このパスタはバナナ粉から作られています。",
+        parts: ["This pasta is made ", "(from)", " banana flour."],
+      },
+      {
+        jp: "くつが泥だらけです。",
+        parts: ["My shoes are covered ", "(with)", " mud."],
+      },
+      {
+        jp: "この本は楽しいイラストでいっぱいです。",
+        parts: ["This book is filled ", "(with)", " fun illustrations."],
+      },
+      {
+        jp: "私はカメ好きで知られています。",
+        parts: ["I am known ", "(for)", " my love of turtles."],
+      },
+      {
+        jp: "直吉さんはたくさんの人々に知られています。",
+        parts: ["Naokichi is known ", "(to)", " a lot of people."],
+      },
+      {
+        jp: "ファイルはどこに保存されているのですか。",
+        parts: ["", "(Where is)", " the file saved?"],
+      },
+      {
+        jp: "サーバーには何が保存されているのですか。",
+        parts: ["What ", "(is saved)", " on the server?"],
+      },
+      {
+        jp: "ぼくのお便りがラジオで読まれるかもしれません。",
+        parts: ["My email may ", "(be read)", " on the radio."],
+      },
+    ];
+
+    // ===== STATE =====
+    let currentMode = '';
+    let questions = [];
+    let currentIndex = 0;
+    let draggedEl = null;
+    let draggedFromSlot = false;
+
+    // ===== SHUFFLE =====
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // ===== START MODE =====
+    function startMode(mode) {
+      currentMode = mode;
+      currentIndex = 0;
+      if (mode === 'rearrange') {
+        questions = shuffle([...rearrangeData]);
+        document.getElementById('modeLabel').textContent = 'REARRANGE';
+      } else {
+        questions = shuffle([...blankData]);
+        document.getElementById('modeLabel').textContent = 'FILL IN';
+      }
+      document.getElementById('startScreen').style.display = 'none';
+      document.getElementById('quizScreen').style.display = 'block';
+      renderQuestion();
+    }
+
+    function goHome() {
+      document.getElementById('startScreen').style.display = '';
+      document.getElementById('quizScreen').style.display = 'none';
+      document.getElementById('questionArea').innerHTML = '';
+      document.getElementById('actionArea').innerHTML = '';
+    }
+
+    // ===== RENDER =====
+    function renderQuestion() {
+      if (currentIndex >= questions.length) {
+        showFinish();
+        return;
+      }
+      const q = questions[currentIndex];
+      if (currentMode === 'rearrange') renderRearrange(q);
+      else renderBlank(q);
+    }
+
+    // ===== REARRANGE =====
+    function renderRearrange(q) {
+      const qa = document.getElementById('questionArea');
+      const aa = document.getElementById('actionArea');
+
+      let hintHtml = '';
+      if (q.hint) hintHtml = `<div class="question-hint">💡 ${q.hint}</div>`;
+      let noteHtml = '';
+      if (q.note) noteHtml = `<div class="question-note">※ ${q.note}</div>`;
+
+      // Determine punctuation
+      const answerTrimmed = q.answer.trim();
+      const lastChar = answerTrimmed[answerTrimmed.length - 1];
+      const punctuation = (lastChar === '.' || lastChar === '?' || lastChar === '!') ? lastChar : '.';
+
+      qa.innerHTML = `
+    <div class="question-card">
+      <div class="question-jp">${q.jp}</div>
+      ${hintHtml}
+      ${noteHtml}
+    </div>
+    <div class="answer-slots" id="answerSlots">
+      <span class="placeholder-text">ここに単語を並べよう</span>
+      <span class="period-display" id="periodDisplay" style="display:none;">${punctuation}</span>
+    </div>
+    <div class="word-pool" id="wordPool"></div>
+  `;
+
+      aa.innerHTML = `<button class="action-btn btn-check" onclick="checkRearrange()">回答する</button>`;
+
+      const pool = document.getElementById('wordPool');
+      const shuffledWords = shuffle(q.words);
+
+      shuffledWords.forEach((word) => {
+        const chip = createWordChip(word, true);
+        pool.appendChild(chip);
+      });
+
+      setupDropZone();
+    }
+
+    function createWordChip(word, inPool) {
+      const chip = document.createElement('div');
+      chip.className = `word-chip ${inPool ? 'in-pool' : 'in-slot'}`;
+      chip.textContent = word;
+      chip.draggable = true;
+      chip.dataset.word = word;
+
+      // Tap handler
+      chip.addEventListener('click', () => {
+        if (chip.classList.contains('in-pool')) {
+          moveToSlots(chip);
+        } else {
+          moveToPool(chip);
+        }
+      });
+
+      // Drag handlers
+      chip.addEventListener('dragstart', (e) => {
+        draggedEl = chip;
+        draggedFromSlot = chip.classList.contains('in-slot');
+        chip.classList.add('dragging');
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', '');
+      });
+
+      chip.addEventListener('dragend', () => {
+        chip.classList.remove('dragging');
+        draggedEl = null;
+        draggedFromSlot = false;
+        clearDropIndicators();
+      });
+
+      // Touch support
+      let touchStartX, touchStartY, touchMoved;
+      chip.addEventListener('touchstart', (e) => {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        touchMoved = false;
+      }, { passive: true });
+
+      chip.addEventListener('touchmove', (e) => {
+        const dx = Math.abs(e.touches[0].clientX - touchStartX);
+        const dy = Math.abs(e.touches[0].clientY - touchStartY);
+        if (dx > 10 || dy > 10) touchMoved = true;
+      }, { passive: true });
+
+      chip.addEventListener('touchend', (e) => {
+        if (!touchMoved) {
+          // タップ判定時にpreventDefaultでゴーストクリック（click二重発火）を防止
+          e.preventDefault();
+          if (chip.classList.contains('in-pool')) {
+            moveToSlots(chip);
+          } else {
+            moveToPool(chip);
+          }
+        }
+      });
+
+      return chip;
+    }
+
+    function moveToSlots(chip) {
+      const slots = document.getElementById('answerSlots');
+      const placeholder = slots.querySelector('.placeholder-text');
+      const period = document.getElementById('periodDisplay');
+
+      chip.classList.remove('in-pool');
+      chip.classList.add('in-slot');
+      slots.insertBefore(chip, period);
+      if (placeholder) placeholder.style.display = 'none';
+      period.style.display = '';
+    }
+
+    function moveToPool(chip) {
+      const pool = document.getElementById('wordPool');
+      const slots = document.getElementById('answerSlots');
+
+      chip.classList.remove('in-slot');
+      chip.classList.add('in-pool');
+      pool.appendChild(chip);
+
+      const slotsChips = slots.querySelectorAll('.word-chip');
+      const placeholder = slots.querySelector('.placeholder-text');
+      const period = document.getElementById('periodDisplay');
+      if (slotsChips.length === 0) {
+        if (placeholder) placeholder.style.display = '';
+        period.style.display = 'none';
+      }
+    }
+
+    function setupDropZone() {
+      const slots = document.getElementById('answerSlots');
+
+      slots.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        e.dataTransfer.dropEffect = 'move';
+        slots.classList.add('drag-over');
+      });
+
+      slots.addEventListener('dragleave', () => {
+        slots.classList.remove('drag-over');
+      });
+
+      slots.addEventListener('drop', (e) => {
+        e.preventDefault();
+        slots.classList.remove('drag-over');
+        if (draggedEl) {
+          // Find drop position
+          const chips = [...slots.querySelectorAll('.word-chip:not(.dragging)')];
+          const period = document.getElementById('periodDisplay');
+          let insertBefore = period;
+
+          for (const c of chips) {
+            const rect = c.getBoundingClientRect();
+            const midX = rect.left + rect.width / 2;
+            if (e.clientX < midX) {
+              insertBefore = c;
+              break;
+            }
+          }
+
+          draggedEl.classList.remove('in-pool');
+          draggedEl.classList.add('in-slot');
+          slots.insertBefore(draggedEl, insertBefore);
+
+          const placeholder = slots.querySelector('.placeholder-text');
+          if (placeholder) placeholder.style.display = 'none';
+          period.style.display = '';
+        }
+        clearDropIndicators();
+      });
+
+      // Also allow drop back to pool
+      const pool = document.getElementById('wordPool');
+      pool.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        e.dataTransfer.dropEffect = 'move';
+      });
+      pool.addEventListener('drop', (e) => {
+        e.preventDefault();
+        if (draggedEl && draggedEl.classList.contains('in-slot')) {
+          moveToPool(draggedEl);
+        }
+      });
+    }
+
+    function clearDropIndicators() {
+      document.querySelectorAll('.drop-indicator').forEach(el => el.remove());
+    }
+
+    function checkRearrange() {
+      const slots = document.getElementById('answerSlots');
+      const chips = slots.querySelectorAll('.word-chip');
+      if (chips.length === 0) return;
+
+      const q = questions[currentIndex];
+
+      // Build user answer
+      const userWords = [...chips].map(c => c.dataset.word);
+      // Capitalize first word
+      let userAnswer = userWords.join(' ');
+      // Add punctuation
+      const answerTrimmed = q.answer.trim();
+      const lastChar = answerTrimmed[answerTrimmed.length - 1];
+      const punctuation = (lastChar === '.' || lastChar === '?' || lastChar === '!') ? lastChar : '.';
+      userAnswer += punctuation;
+
+      // Capitalize first letter
+      userAnswer = userAnswer.charAt(0).toUpperCase() + userAnswer.slice(1);
+
+      const isCorrect = userAnswer.toLowerCase() === q.answer.toLowerCase();
+
+      showResult(isCorrect, q.answer);
+    }
+
+    // ===== BLANK =====
+    function renderBlank(q) {
+      const qa = document.getElementById('questionArea');
+      const aa = document.getElementById('actionArea');
+
+      // Build sentence with blanks
+      let sentenceHtml = '';
+      let blankIndex = 0;
+      q.parts.forEach(part => {
+        if (part.startsWith('(') && part.endsWith(')')) {
+          const answer = part.slice(1, -1);
+          sentenceHtml += `<span class="blank-slot" data-answer="${answer}" id="blank_${blankIndex}">${answer}</span>`;
+          blankIndex++;
+        } else {
+          sentenceHtml += part;
+        }
+      });
+
+      let questionLabel = '';
+      if (q.isDialog) {
+        questionLabel = `<div class="question-jp" style="margin-bottom: 4px;">Q: ${q.jp}</div>`;
+      } else {
+        questionLabel = `<div class="question-jp">${q.jp}</div>`;
+      }
+
+      // 問題文と切り替えボタンを配置
+      qa.innerHTML = `
+        <div class="question-card">
+          ${questionLabel}
+        </div>
+        <div class="question-card" style="margin-top: 0;">
+          <div class="blank-sentence">${q.isDialog ? 'A: ' : ''}${sentenceHtml}</div>
+          <button class="action-btn" onclick="toggleBlanks()" style="margin-top: 16px; background: var(--glass); border: 1px solid var(--glass-border); color: var(--text); padding: 10px; font-size: 0.9rem;">
+            👁️ 解答を表示 / 非表示
+          </button>
+        </div>
+      `;
+
+      // アクションエリアは「次へ」ボタンだけにする
+      aa.innerHTML = `<button class="action-btn btn-next" onclick="nextQuestion()">次の問題へ →</button>`;
+    }
+
+    // 解答の表示/非表示を切り替える関数
+    function toggleBlanks() {
+      const blanks = document.querySelectorAll('.blank-slot');
+      blanks.forEach(b => b.classList.toggle('revealed'));
+    }
+
+    function revealBlanks() {
+      const blanks = document.querySelectorAll('.blank-slot');
+      blanks.forEach(b => b.classList.add('revealed'));
+
+      const q = questions[currentIndex];
+      // Build full answer text
+      let fullAnswer = '';
+      q.parts.forEach(part => {
+        if (part.startsWith('(') && part.endsWith(')')) {
+          // 空欄部分をハイライト用のspanタグで囲む
+          fullAnswer += `<span class="highlight-blank">${part.slice(1, -1)}</span>`;
+        } else {
+          fullAnswer += part;
+        }
+      });
+
+      showBlankResult(fullAnswer);
+    }
+
+    // ===== RESULTS =====
+    function showResult(isCorrect, correctAnswer) {
+      const overlay = document.getElementById('resultOverlay');
+      const card = document.getElementById('overlayCard');
+      const icon = document.getElementById('resultIcon');
+      const label = document.getElementById('resultLabel');
+      const ansBox = document.getElementById('correctAnswerBox');
+      const ansText = document.getElementById('correctAnswerText');
+      const btn = document.getElementById('overlayNextBtn');
+
+      card.className = 'overlay-card ' + (isCorrect ? 'correct' : 'incorrect');
+      icon.textContent = isCorrect ? '🎉' : '😢';
+      label.textContent = isCorrect ? '正解！' : '不正解';
+      label.className = 'result-label ' + (isCorrect ? 'correct' : 'incorrect');
+
+      ansText.textContent = correctAnswer;
+      ansBox.style.display = '';
+      document.querySelector('.correct-answer-label').textContent = '正解';
+
+      overlay.classList.add('show');
+    }
+
+    function showBlankResult(fullAnswer) {
+      const overlay = document.getElementById('resultOverlay');
+      const card = document.getElementById('overlayCard');
+      const icon = document.getElementById('resultIcon');
+      const label = document.getElementById('resultLabel');
+      const ansBox = document.getElementById('correctAnswerBox');
+      const ansText = document.getElementById('correctAnswerText');
+
+      card.className = 'overlay-card blank-result';
+      icon.textContent = '📖';
+      label.textContent = '解答';
+      label.className = 'result-label info';
+
+      document.querySelector('.correct-answer-label').textContent = '完全な文';
+      // HTMLタグを反映するためにinnerHTMLを使用
+      ansText.innerHTML = fullAnswer;
+      ansBox.style.display = '';
+
+      overlay.classList.add('show');
+    }
+
+    function nextQuestion() {
+      document.getElementById('resultOverlay').classList.remove('show');
+      currentIndex++;
+      renderQuestion();
+    }
+
+    function showFinish() {
+      const qa = document.getElementById('questionArea');
+      const aa = document.getElementById('actionArea');
+      qa.innerHTML = `
+    <div class="finish-screen show">
+      <div class="finish-icon">🏆</div>
+      <div class="finish-title">ALL COMPLETE!</div>
+      <div class="finish-subtitle">すべての問題を終了しました！</div>
+    </div>
+  `;
+      aa.innerHTML = `
+    <button class="action-btn btn-next" onclick="goHome()" style="margin-top: 24px;">🏠 ホームに戻る</button>
+    <button class="action-btn btn-check" onclick="startMode('${currentMode}')" style="margin-top: 12px;">🔄 もう一度挑戦する</button>
+  `;
+    }
+
+    // ===== PARTICLES =====
+    function createParticles() {
+      const container = document.getElementById('particles');
+      for (let i = 0; i < 30; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.animationDuration = (8 + Math.random() * 12) + 's';
+        p.style.animationDelay = Math.random() * 10 + 's';
+        p.style.width = (1 + Math.random() * 2) + 'px';
+        p.style.height = p.style.width;
+        const colors = ['var(--primary)', 'var(--secondary)', 'var(--accent)'];
+        p.style.background = colors[Math.floor(Math.random() * colors.length)];
+        container.appendChild(p);
+      }
+    }
+
+    createParticles();
+
+    // ===== カスタムラバーバンド効果（左右＋上下・方向ロック） =====
+    (function () {
+      const el = document.querySelector('.container');
+      let startX = 0, startY = 0;
+      let pulling = false;
+      let axis = ''; // 'x' または 'y' にロック
+
+      // 対数的に減衰させて自然な伸び感を出すヘルパー（控えめ設定）
+      function rubberBand(delta) {
+        return Math.sign(delta) * Math.log2(1 + Math.abs(delta) * 0.15) * 4;
+      }
+
+      el.addEventListener('touchstart', (e) => {
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        pulling = false;
+        axis = ''; // 方向ロックをリセット
+        el.style.transition = 'none';
+      }, { passive: true });
+
+      el.addEventListener('touchmove', (e) => {
+        const dx = e.touches[0].clientX - startX;
+        const dy = e.touches[0].clientY - startY;
+
+        // 最初のスワイプ方向で軸をロック（デッドゾーン10px超えたら確定）
+        if (!axis) {
+          if (Math.abs(dx) > 10 || Math.abs(dy) > 10) {
+            axis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+          } else {
+            return; // まだデッドゾーン内
+          }
+        }
+
+        if (axis === 'x') {
+          pulling = true;
+          el.style.transform = `translateX(${rubberBand(dx)}px)`;
+        } else {
+          // 上下は上端・下端のときだけ発動
+          const atTop = el.scrollTop <= 0;
+          const atBottom = el.scrollTop + el.clientHeight >= el.scrollHeight;
+          if ((atTop && dy > 0) || (atBottom && dy < 0)) {
+            pulling = true;
+            el.style.transform = `translateY(${rubberBand(dy)}px)`;
+          }
+        }
+      }, { passive: true });
+
+      el.addEventListener('touchend', () => {
+        if (pulling) {
+          el.style.transition = 'transform 0.35s cubic-bezier(0.25, 1, 0.5, 1)';
+          el.style.transform = 'translate(0, 0)';
+          pulling = false;
+        }
+        axis = '';
+      });
+    })();
+  </script>
+</body>
+
+</html>
